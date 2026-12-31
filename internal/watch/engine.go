@@ -53,6 +53,7 @@ type Engine struct {
 
 	life context.Context
 	end  context.CancelFunc
+	work sync.WaitGroup // what goes on behind the answers
 }
 
 type state struct {
@@ -115,9 +116,19 @@ func (e *Engine) Open() {
 	}
 }
 
+// Close stops everything and waits for it, so that nothing writes the state afterwards.
 func (e *Engine) Close() {
 	e.end()
 	e.Brain.Close()
+	e.work.Wait()
+}
+
+func (e *Engine) behind(f func()) {
+	e.work.Add(1)
+	go func() {
+		defer e.work.Done()
+		f()
+	}()
 }
 
 // update changes the state and saves it.
@@ -372,7 +383,7 @@ func (e *Engine) act(ctx context.Context, a Action) (string, error) {
 			return "", err
 		}
 		if site == YouTube {
-			go e.unstick(t.ID)
+			e.behind(func() { e.unstick(t.ID) })
 		}
 		if a.N < 0 {
 			return "Listo, atrás.", nil
@@ -594,7 +605,7 @@ func (e *Engine) learn(id string) <-chan struct{} {
 		return ch
 	}
 	e.asking[id] = ch
-	go func() {
+	e.behind(func() {
 		syn := e.Synopsis(e.life, id)
 		if syn != "" {
 			e.update(func(s *state) {
@@ -611,7 +622,7 @@ func (e *Engine) learn(id string) <-chan struct{} {
 		delete(e.asking, id)
 		e.mu.Unlock()
 		close(ch)
-	}()
+	})
 	return ch
 }
 
@@ -744,7 +755,7 @@ func (e *Engine) put(ctx context.Context, r Item) error {
 			s.Movie = movieID(t.URL)
 		}
 	})
-	go e.start(tab, r)
+	e.behind(func() { e.start(tab, r) })
 	return nil
 }
 
