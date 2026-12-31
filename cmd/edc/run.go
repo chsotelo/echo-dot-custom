@@ -15,20 +15,20 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/alexa"
-	"github.com/chsotelo/butaca/internal/browser"
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/control"
-	"github.com/chsotelo/butaca/internal/core"
-	"github.com/chsotelo/butaca/internal/devtools"
-	"github.com/chsotelo/butaca/internal/jobs"
-	"github.com/chsotelo/butaca/internal/mcp"
-	"github.com/chsotelo/butaca/internal/notify"
-	"github.com/chsotelo/butaca/internal/server"
-	"github.com/chsotelo/butaca/internal/service"
-	"github.com/chsotelo/butaca/internal/skill"
-	"github.com/chsotelo/butaca/internal/tunnel"
-	"github.com/chsotelo/butaca/internal/watch"
+	"github.com/chsotelo/echo-dot-custom/internal/alexa"
+	"github.com/chsotelo/echo-dot-custom/internal/browser"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/control"
+	"github.com/chsotelo/echo-dot-custom/internal/core"
+	"github.com/chsotelo/echo-dot-custom/internal/devtools"
+	"github.com/chsotelo/echo-dot-custom/internal/jobs"
+	"github.com/chsotelo/echo-dot-custom/internal/mcp"
+	"github.com/chsotelo/echo-dot-custom/internal/notify"
+	"github.com/chsotelo/echo-dot-custom/internal/server"
+	"github.com/chsotelo/echo-dot-custom/internal/service"
+	"github.com/chsotelo/echo-dot-custom/internal/skill"
+	"github.com/chsotelo/echo-dot-custom/internal/tunnel"
+	"github.com/chsotelo/echo-dot-custom/internal/watch"
 )
 
 func newCore(cfg *config.Config, logger *log.Logger) (*core.Core, error) {
@@ -99,7 +99,7 @@ func cmdServe(cfgPath string, _ []string) error {
 	}
 	c.Notifier = notifier(cfg, srv.Owner)
 	if srv.Owner() == "" {
-		logger.Print("no account is allowed yet: run \"butaca pair\"")
+		logger.Print("no account is allowed yet: run \"edc pair\"")
 	}
 	var engine *watch.Engine
 	if len(sites(cfg)) > 0 {
@@ -122,7 +122,7 @@ func cmdServe(cfgPath string, _ []string) error {
 	if engine != nil {
 		go func() {
 			if !engine.Warm() {
-				logger.Print("the model did not answer; only the usual phrases will work (try: butaca doctor)")
+				logger.Print("the model did not answer; only the usual phrases will work (try: edc doctor)")
 			}
 			engine.Prefetch()
 		}()
@@ -134,7 +134,7 @@ func cmdServe(cfgPath string, _ []string) error {
 		defer cancel()
 		hs.Shutdown(sctx)
 	}()
-	logger.Printf("butaca %s listening on http://%s/alexa", buildVersion(), cfg.Listen)
+	logger.Printf("edc %s listening on http://%s/alexa", buildVersion(), cfg.Listen)
 	if err := hs.Serve(l); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
@@ -190,7 +190,7 @@ func ask(cfgPath string, r control.Request) (control.Response, error) {
 func cmdSay(cfgPath string, args []string) error {
 	order := strings.TrimSpace(strings.Join(args, " "))
 	if order == "" {
-		return errors.New(`escribe la orden: butaca say "pon una de terror"`)
+		return errors.New(`escribe la orden: edc say "pon una de terror"`)
 	}
 	r, err := ask(cfgPath, control.Request{Op: "say", Text: order})
 	if err != nil {
@@ -267,7 +267,7 @@ func cmdMCP(cfgPath string, _ []string) error {
 	if err != nil {
 		return err
 	}
-	c, err := newCore(cfg, log.New(os.Stderr, "butaca: ", 0))
+	c, err := newCore(cfg, log.New(os.Stderr, "edc: ", 0))
 	if err != nil {
 		return err
 	}
@@ -292,7 +292,7 @@ func cmdSkill(cfgPath string, _ []string) error {
 
 func profileDir() (string, error) {
 	dir, err := os.UserConfigDir()
-	return filepath.Join(dir, "butaca", "browser"), err
+	return filepath.Join(dir, "echo-dot-custom", "browser"), err
 }
 
 func cmdBrowser(cfgPath string, _ []string) error {
@@ -337,7 +337,7 @@ func unit(cfgPath string) (service.Unit, error) {
 		return service.Unit{}, err
 	}
 	abs, err := filepath.Abs(cfgPath)
-	return service.Unit{Exe: exe, Config: abs, Path: os.Getenv("PATH"), Log: filepath.Join(cfg.StateDir, "butaca.log")}, err
+	return service.Unit{Exe: exe, Config: abs, Path: os.Getenv("PATH"), Log: filepath.Join(cfg.StateDir, "echo-dot-custom.log")}, err
 }
 
 func cmdInstall(cfgPath string, _ []string) error {
@@ -348,7 +348,7 @@ func cmdInstall(cfgPath string, _ []string) error {
 	if err := u.Install(); err != nil {
 		return err
 	}
-	fmt.Println("Listo: Butaca está encendida y arrancará con tu sesión.")
+	fmt.Println("Listo: quedó encendido y arrancará con tu sesión.")
 	return nil
 }
 

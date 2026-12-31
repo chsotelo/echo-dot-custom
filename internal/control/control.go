@@ -28,7 +28,7 @@ type Response struct {
 }
 
 // ErrNotRunning means that no server is listening.
-var ErrNotRunning = errors.New("butaca is not running (start it with: butaca serve)")
+var ErrNotRunning = errors.New("edc is not running (start it with: edc serve)")
 
 // Path is the socket inside the state directory.
 func Path(stateDir string) string { return filepath.Join(stateDir, "control.sock") }
@@ -37,7 +37,7 @@ func Path(stateDir string) string { return filepath.Join(stateDir, "control.sock
 func Serve(ctx context.Context, path string, handle func(Request) Response) error {
 	if c, err := net.DialTimeout("unix", path, time.Second); err == nil {
 		c.Close()
-		return errors.New("another butaca is already running")
+		return errors.New("another one is already running")
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err

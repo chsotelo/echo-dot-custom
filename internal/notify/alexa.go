@@ -3,8 +3,8 @@ package notify
 import (
 	"context"
 
-	"github.com/chsotelo/butaca/internal/alexa"
-	"github.com/chsotelo/butaca/internal/text"
+	"github.com/chsotelo/echo-dot-custom/internal/alexa"
+	"github.com/chsotelo/echo-dot-custom/internal/text"
 )
 
 // AlexaReminder announces by waking the skill with a skill message; the skill then

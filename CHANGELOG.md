@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.2.0 (2026-12-31)
+
+- El proyecto ahora se llama Echo Dot Custom y su comando es `edc`. Antes era Butaca (`butaca`).
+- Si usabas la 0.1.0: ejecuta `butaca uninstall`, cambia el nombre de tu carpeta de configuración de
+  `butaca` a `echo-dot-custom` y ejecuta `edc install`.
+
 ## 0.1.0 (2026-12-31)
 
 Primera versión.

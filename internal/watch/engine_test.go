@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/devtools"
+	"github.com/chsotelo/echo-dot-custom/internal/devtools"
 )
 
 // tvBrowser is a browser where every page plays at once.

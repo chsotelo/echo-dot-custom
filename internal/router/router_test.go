@@ -3,7 +3,7 @@ package router
 import (
 	"testing"
 
-	"github.com/chsotelo/butaca/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
 )
 
 var cmds = []config.Command{

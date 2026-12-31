@@ -126,16 +126,16 @@ var countryRe = regexp.MustCompile(`^[A-Za-z]{2}$`)
 
 var nameRe = regexp.MustCompile(`^[a-z][a-z0-9_]{0,40}$`)
 
-// DefaultPath is ~/.config/butaca/config.json on Linux (or $BUTACA_CONFIG).
+// DefaultPath is ~/.config/echo-dot-custom/config.json on Linux (or $EDC_CONFIG).
 func DefaultPath() string {
-	if p := os.Getenv("BUTACA_CONFIG"); p != "" {
+	if p := os.Getenv("EDC_CONFIG"); p != "" {
 		return p
 	}
 	dir, err := os.UserConfigDir()
 	if err != nil {
 		dir = filepath.Join(os.Getenv("HOME"), ".config")
 	}
-	return filepath.Join(dir, "butaca", "config.json")
+	return filepath.Join(dir, "echo-dot-custom", "config.json")
 }
 
 // Load reads and validates a config file, filling defaults.
@@ -176,7 +176,7 @@ func (c *Config) fill() {
 		if err != nil {
 			dir = os.TempDir()
 		}
-		c.StateDir = filepath.Join(dir, "butaca")
+		c.StateDir = filepath.Join(dir, "echo-dot-custom")
 	}
 	if c.Claude.Bin == "" {
 		c.Claude.Bin = "claude"

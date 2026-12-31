@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/devtools"
-	"github.com/chsotelo/butaca/internal/skill"
-	"github.com/chsotelo/butaca/internal/watch"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/devtools"
+	"github.com/chsotelo/echo-dot-custom/internal/skill"
+	"github.com/chsotelo/echo-dot-custom/internal/watch"
 )
 
 // wizard sets everything up step by step. It saves after each step and can be run again at
@@ -40,7 +40,7 @@ type wizard struct {
 	doctor   func() error
 }
 
-var errStopped = errors.New("se cortó antes de terminar. Lo que ya respondiste quedó guardado: sigue con butaca setup")
+var errStopped = errors.New("se cortó antes de terminar. Lo que ya respondiste quedó guardado: sigue con edc setup")
 
 func cmdSetup(cfgPath string, _ []string) error {
 	cfg, err := config.Read(cfgPath)
@@ -179,7 +179,7 @@ func (w *wizard) need(find func() (string, error)) (bool, error) {
 // ---- steps ----
 
 func (w *wizard) run() error {
-	w.say("Butaca: tu computadora y tus películas, por voz.\nEnter acepta lo que está entre corchetes. Puedes salir con Ctrl+C y seguir después.")
+	w.say("Echo Dot Custom: tu propio asistente, en tu Echo y en tu computadora.\nEnter acepta lo que está entre corchetes. Puedes salir con Ctrl+C y seguir después.")
 	for i, s := range []struct {
 		title string
 		do    func() error
@@ -188,7 +188,7 @@ func (w *wizard) run() error {
 		{"Tu asistente", w.stepAssistant},
 		{"Qué puede hacer", w.stepSkills},
 		{"Dónde ves las cosas", w.stepWatch},
-		{"Encenderla", w.stepStart},
+		{"Encenderlo", w.stepStart},
 		{"Conectar tu Echo", w.stepAlexa},
 	} {
 		w.say("\n%d de 6 · %s", i+1, s.title)
@@ -201,11 +201,11 @@ func (w *wizard) run() error {
 	}
 	w.say("\nRevisión final")
 	if err := w.doctor(); err != nil {
-		w.say("\nPuedes arreglarlo cuando quieras y volver a revisar con: butaca doctor")
+		w.say("\nPuedes arreglarlo cuando quieras y volver a revisar con: edc doctor")
 		return nil
 	}
 	name := w.cfg.Name
-	w.say("\nPruébala: butaca say \"%s, recomiéndame una de terror\"", strings.ToLower(name))
+	w.say("\nPruébala: edc say \"%s, recomiéndame una de terror\"", strings.ToLower(name))
 	return nil
 }
 
@@ -352,7 +352,7 @@ func (w *wizard) stepWatch() error {
 		w.say("  Con PIN, no se pueden usar: %s", strings.Join(locked, ", "))
 	}
 	if len(free) == 0 {
-		w.say("  Todos tus perfiles tienen PIN. Crea uno sin PIN y repite: butaca setup")
+		w.say("  Todos tus perfiles tienen PIN. Crea uno sin PIN y repite: edc setup")
 		return nil
 	}
 	w.say("  ¿Con qué perfil?")
@@ -364,12 +364,12 @@ func (w *wizard) stepWatch() error {
 }
 
 func (w *wizard) stepStart() error {
-	ok, err := w.yes("¿La dejo siempre encendida, y que arranque con tu sesión?", true)
+	ok, err := w.yes("¿Lo dejo siempre encendido, y que arranque con tu sesión?", true)
 	if err != nil {
 		return err
 	}
 	if !ok {
-		w.say("  Enciéndela cuando quieras con: butaca serve")
+		w.say("  Enciéndelo cuando quieras con: edc serve")
 		return nil
 	}
 	if err := config.Save(w.path, w.cfg); err != nil {
@@ -389,7 +389,7 @@ func (w *wizard) stepAlexa() error {
 		return err
 	}
 	if !ok {
-		w.say("  Sin problema: puedes darle órdenes con butaca say. Para conectarlo después: butaca setup")
+		w.say("  Sin problema: puedes darle órdenes con edc say. Para conectarlo después: edc setup")
 		return nil
 	}
 	domain := tunnelDomain(w.cfg.Tunnel)
@@ -415,7 +415,7 @@ func (w *wizard) stepAlexa() error {
 		w.cfg.Tunnel = []string{ngrok, "http", "--url=" + clean(domain), w.cfg.Listen, "--log=stdout", "--log-level=warn"}
 	}
 	domain = clean(domain)
-	w.say("  Para recibir a Alexa tiene que estar encendida: la enciendo.")
+	w.say("  Para recibir a Alexa tiene que estar encendido: lo enciendo.")
 	if err := w.restart(); err != nil {
 		return err
 	}
@@ -521,7 +521,7 @@ func cmdSkills(cfgPath string, args []string) error {
 		return nil
 	}
 	if len(args) != 2 || !slices.Contains(config.AllSkills, args[0]) || args[1] != "on" && args[1] != "off" {
-		return fmt.Errorf("escribe, por ejemplo: butaca skills youtube off (hay: %s)", strings.Join(config.AllSkills, ", "))
+		return fmt.Errorf("escribe, por ejemplo: edc skills youtube off (hay: %s)", strings.Join(config.AllSkills, ", "))
 	}
 	var on []string
 	for _, s := range config.AllSkills {
@@ -536,6 +536,6 @@ func cmdSkills(cfgPath string, args []string) error {
 	if err := config.Save(cfgPath, cfg); err != nil {
 		return err
 	}
-	fmt.Println("Guardado. Para que lo tome: butaca install")
+	fmt.Println("Guardado. Para que lo tome: edc install")
 	return nil
 }

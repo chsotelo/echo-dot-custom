@@ -2,12 +2,12 @@
 
 ```
 Echo → Amazon (voz a texto) → túnel → server ─┐
-terminal (butaca say), MCP → control ─────────┴→ core ─┬─ router   comando fijo → runner
+terminal (edc say), MCP → control ─────────┴→ core ─┬─ router   comando fijo → runner
                                                        ├─ watch    Netflix y YouTube
                                                        └─ Claude   todo lo demás
 ```
 
-Un solo proceso, `butaca serve`, hace todo y mantiene dos hijos: el túnel y un Claude pequeño.
+Un solo proceso, `edc serve`, hace todo y mantiene dos hijos: el túnel y un Claude pequeño.
 
 | Paquete | Qué hace |
 |---|---|

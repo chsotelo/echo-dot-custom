@@ -6,8 +6,8 @@ import (
 )
 
 func TestModel(t *testing.T) {
-	b, err := Model("Mi Butaca")
-	if err != nil || !strings.Contains(string(b), `"invocationName": "mi butaca"`) || !strings.Contains(string(b), "FreeIntent") {
+	b, err := Model("Mi Sala")
+	if err != nil || !strings.Contains(string(b), `"invocationName": "mi sala"`) || !strings.Contains(string(b), "FreeIntent") {
 		t.Errorf("%v\n%s", err, b)
 	}
 }

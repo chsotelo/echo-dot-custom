@@ -2,8 +2,8 @@
 package router
 
 import (
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/text"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/text"
 )
 
 // Find returns the command whose phrase best matches the utterance, or nil.

@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/alexa"
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/core"
-	"github.com/chsotelo/butaca/internal/jobs"
+	"github.com/chsotelo/echo-dot-custom/internal/alexa"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/core"
+	"github.com/chsotelo/echo-dot-custom/internal/jobs"
 )
 
 const skill = "amzn1.ask.skill.test"

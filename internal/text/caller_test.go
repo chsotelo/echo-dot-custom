@@ -20,7 +20,7 @@ func TestCaller(t *testing.T) {
 			t.Errorf("Strip(%q) = %q, want %q", in, got, want)
 		}
 	}
-	if got := NewCaller("Mi Butaca").Strip("mi butaca, pausa"); got != "pausa" {
+	if got := NewCaller("Mi Sala").Strip("mi sala, pausa"); got != "pausa" {
 		t.Errorf("two words: %q", got)
 	}
 	if got := NewCaller("").Strip(" pausa "); got != "pausa" {

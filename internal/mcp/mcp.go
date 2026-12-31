@@ -11,8 +11,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/core"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/core"
 )
 
 // orderTool cannot clash with a command: their names have no capitals.
@@ -96,7 +96,7 @@ func (s *Server) handle(ctx context.Context, req rpcReq) (any, *rpcErr) {
 		return map[string]any{
 			"protocolVersion": v,
 			"capabilities":    map[string]any{"tools": map[string]any{}},
-			"serverInfo":      map[string]any{"name": "butaca", "version": s.Version},
+			"serverInfo":      map[string]any{"name": "echo-dot-custom", "version": s.Version},
 		}, nil
 	case "ping":
 		return map[string]any{}, nil

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/devtools"
+	"github.com/chsotelo/echo-dot-custom/internal/devtools"
 )
 
 // Profile is one of the people Netflix knows in an account.

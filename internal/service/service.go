@@ -1,4 +1,4 @@
-// Package service makes butaca start with the user's session: a systemd user unit on Linux,
+// Package service makes edc start with the user's session: a systemd user unit on Linux,
 // a launch agent on macOS, a logon task on Windows. It never needs administrator rights.
 package service
 
@@ -13,7 +13,7 @@ import (
 	"strings"
 )
 
-const label = "io.github.chsotelo.butaca"
+const label = "io.github.chsotelo.echo-dot-custom"
 
 // Unit is what gets installed.
 type Unit struct {
@@ -30,8 +30,8 @@ func (u Unit) File(goos, home string) (file, content string) {
 		q := func(s string) string {
 			return `"` + strings.NewReplacer(`\`, `\\`, `"`, `\"`, `%`, `%%`, `$`, `$$`).Replace(s) + `"`
 		}
-		return path.Join(home, ".config/systemd/user/butaca.service"), fmt.Sprintf(`[Unit]
-Description=Butaca: films, videos and your computer by voice
+		return path.Join(home, ".config/systemd/user/echo-dot-custom.service"), fmt.Sprintf(`[Unit]
+Description=Echo Dot Custom: films, videos and your computer by voice
 After=network-online.target
 
 [Service]
@@ -69,9 +69,9 @@ func (u Unit) commands(goos, file string, on bool) [][]string {
 	switch goos {
 	case "linux":
 		if on {
-			return [][]string{{"systemctl", "--user", "daemon-reload"}, {"systemctl", "--user", "enable", "butaca.service"}, {"systemctl", "--user", "restart", "butaca.service"}}
+			return [][]string{{"systemctl", "--user", "daemon-reload"}, {"systemctl", "--user", "enable", "echo-dot-custom.service"}, {"systemctl", "--user", "restart", "echo-dot-custom.service"}}
 		}
-		return [][]string{{"systemctl", "--user", "disable", "--now", "butaca.service"}}
+		return [][]string{{"systemctl", "--user", "disable", "--now", "echo-dot-custom.service"}}
 	case "darwin":
 		domain := fmt.Sprintf("gui/%d", os.Getuid())
 		if on {
@@ -80,9 +80,9 @@ func (u Unit) commands(goos, file string, on bool) [][]string {
 		return [][]string{{"launchctl", "bootout", domain + "/" + label}}
 	case "windows":
 		if on {
-			return [][]string{{"schtasks", "/Create", "/F", "/TN", "Butaca", "/SC", "ONLOGON", "/TR", fmt.Sprintf(`"%s" serve -config "%s"`, u.Exe, u.Config)}, {"schtasks", "/Run", "/TN", "Butaca"}}
+			return [][]string{{"schtasks", "/Create", "/F", "/TN", "EchoDotCustom", "/SC", "ONLOGON", "/TR", fmt.Sprintf(`"%s" serve -config "%s"`, u.Exe, u.Config)}, {"schtasks", "/Run", "/TN", "EchoDotCustom"}}
 		}
-		return [][]string{{"schtasks", "/End", "/TN", "Butaca"}, {"schtasks", "/Delete", "/F", "/TN", "Butaca"}}
+		return [][]string{{"schtasks", "/End", "/TN", "EchoDotCustom"}, {"schtasks", "/Delete", "/F", "/TN", "EchoDotCustom"}}
 	}
 	return nil
 }
@@ -96,7 +96,7 @@ func (u Unit) Install() error {
 	file, content := u.File(runtime.GOOS, home)
 	cmds := u.commands(runtime.GOOS, file, true)
 	if cmds == nil {
-		return fmt.Errorf("no service support on %s: run \"butaca serve\" yourself", runtime.GOOS)
+		return fmt.Errorf("no service support on %s: run \"edc serve\" yourself", runtime.GOOS)
 	}
 	if file != "" {
 		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {

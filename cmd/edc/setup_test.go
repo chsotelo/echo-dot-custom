@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/watch"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/watch"
 )
 
 // newWizard answers with the given lines, on a computer where everything is in place.

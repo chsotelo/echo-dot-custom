@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/jobs"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/jobs"
 )
 
 type watcher func(string) (string, bool, error)

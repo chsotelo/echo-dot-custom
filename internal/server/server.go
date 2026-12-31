@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/alexa"
-	"github.com/chsotelo/butaca/internal/core"
+	"github.com/chsotelo/echo-dot-custom/internal/alexa"
+	"github.com/chsotelo/echo-dot-custom/internal/core"
 )
 
 type Server struct {
@@ -116,8 +116,8 @@ func (s *Server) alexa(w http.ResponseWriter, r *http.Request) {
 	allowed, paired := s.admit(env.UserID())
 	switch {
 	case !allowed:
-		s.Log.Printf("account not allowed; run \"butaca pair\" and talk to it again, or add it to allowed_users: %s", env.UserID())
-		resp = alexa.Say("Esta cuenta todavía no está autorizada. En tu computadora, ejecuta butaca pair y vuelve a llamarme.")
+		s.Log.Printf("account not allowed; run \"edc pair\" and talk to it again, or add it to allowed_users: %s", env.UserID())
+		resp = alexa.Say("Esta cuenta todavía no está autorizada. En tu computadora, ejecuta edc pair y vuelve a llamarme.")
 	case paired:
 		resp = alexa.Ask("Listo, ya te conozco. ¿Qué hacemos?", "¿Qué necesitas?", nil)
 	default:

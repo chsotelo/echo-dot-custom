@@ -9,6 +9,6 @@ about: Cuéntanos qué pasó
 
 **Sistema y navegador:**
 
-**Salida de `butaca version` y `butaca doctor`:**
+**Salida de `edc version` y `edc doctor`:**
 
 <!-- No pegues tu configuración: tiene claves. -->

@@ -9,10 +9,10 @@ import (
 	"slices"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/control"
-	"github.com/chsotelo/butaca/internal/devtools"
-	"github.com/chsotelo/butaca/internal/watch"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/control"
+	"github.com/chsotelo/echo-dot-custom/internal/devtools"
+	"github.com/chsotelo/echo-dot-custom/internal/watch"
 )
 
 func cmdDoctor(cfgPath string, _ []string) error {
@@ -63,13 +63,13 @@ func checks(cfg *config.Config, cfgPath string) []func(context.Context) (string,
 	list = append(list, func(ctx context.Context) (string, error) {
 		// An unknown request is answered with an error, which is all we need to know.
 		if _, err := control.Call(ctx, control.Path(cfg.StateDir), control.Request{Op: "ping"}); errors.Is(err, control.ErrNotRunning) {
-			return "", &missing{"Butaca está apagada", []string{"butaca install"}}
+			return "", &missing{"El programa está apagado", []string{"edc install"}}
 		}
-		return cfg.Name + " está encendida", nil
+		return cfg.Name + " responde", nil
 	})
 	if cfg.SkillID == pendingSkill && len(cfg.Tunnel) == 0 {
 		return append(list, func(context.Context) (string, error) {
-			return "Sin Echo: le das órdenes con butaca say (para conectarlo: butaca setup)", nil
+			return "Sin Echo: le das órdenes con edc say (para conectarlo: edc setup)", nil
 		})
 	}
 	return append(list,
@@ -86,9 +86,9 @@ func checks(cfg *config.Config, cfgPath string) []func(context.Context) (string,
 		func(context.Context) (string, error) {
 			switch {
 			case cfg.SkillID == pendingSkill:
-				return "", &missing{"Falta tu skill de Alexa", []string{"butaca setup"}}
+				return "", &missing{"Falta tu skill de Alexa", []string{"edc setup"}}
 			case len(cfg.AllowedUsers) == 0:
-				return "", &missing{"Tu cuenta de Alexa todavía no está autorizada", []string{"butaca pair"}}
+				return "", &missing{"Tu cuenta de Alexa todavía no está autorizada", []string{"edc pair"}}
 			}
 			return "Alexa: skill y cuenta configuradas", nil
 		})
@@ -98,14 +98,14 @@ func browserCheck(ctx context.Context, cfg *config.Config) (string, error) {
 	c := &devtools.Client{Port: cfg.Watch.BrowserPort}
 	defer c.Close()
 	if c.Connect(ctx) != nil {
-		return "", &missing{"El navegador está cerrado", []string{"butaca browser"}}
+		return "", &missing{"El navegador está cerrado", []string{"edc browser"}}
 	}
 	if !cfg.Has(config.SkillNetflix) {
 		return "Navegador abierto", nil
 	}
 	list, err := watch.Profiles(ctx, c)
 	if errors.Is(err, watch.ErrSignedOut) {
-		return "", &missing{"Netflix no tiene una sesión iniciada", []string{"Entra con tu cuenta en el navegador de Butaca"}}
+		return "", &missing{"Netflix no tiene una sesión iniciada", []string{"Entra con tu cuenta en el navegador que abre edc browser"}}
 	}
 	if err != nil {
 		return "", err
@@ -113,9 +113,9 @@ func browserCheck(ctx context.Context, cfg *config.Config) (string, error) {
 	i := slices.IndexFunc(list, func(p watch.Profile) bool { return p.Name == cfg.Watch.Profile })
 	switch {
 	case i < 0:
-		return "", &missing{fmt.Sprintf("Netflix no tiene un perfil llamado %q", cfg.Watch.Profile), []string{"Elígelo con: butaca setup"}}
+		return "", &missing{fmt.Sprintf("Netflix no tiene un perfil llamado %q", cfg.Watch.Profile), []string{"Elígelo con: edc setup"}}
 	case list[i].Locked:
-		return "", &missing{fmt.Sprintf("El perfil %q pide PIN", cfg.Watch.Profile), []string{"Elige otro con: butaca setup"}}
+		return "", &missing{fmt.Sprintf("El perfil %q pide PIN", cfg.Watch.Profile), []string{"Elige otro con: edc setup"}}
 	}
 	return "Navegador abierto, Netflix con el perfil " + cfg.Watch.Profile, nil
 }

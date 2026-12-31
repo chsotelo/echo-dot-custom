@@ -11,13 +11,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/config"
-	"github.com/chsotelo/butaca/internal/jobs"
-	"github.com/chsotelo/butaca/internal/machines"
-	"github.com/chsotelo/butaca/internal/notify"
-	"github.com/chsotelo/butaca/internal/router"
-	"github.com/chsotelo/butaca/internal/runner"
-	"github.com/chsotelo/butaca/internal/text"
+	"github.com/chsotelo/echo-dot-custom/internal/config"
+	"github.com/chsotelo/echo-dot-custom/internal/jobs"
+	"github.com/chsotelo/echo-dot-custom/internal/machines"
+	"github.com/chsotelo/echo-dot-custom/internal/notify"
+	"github.com/chsotelo/echo-dot-custom/internal/router"
+	"github.com/chsotelo/echo-dot-custom/internal/runner"
+	"github.com/chsotelo/echo-dot-custom/internal/text"
 )
 
 // RunFunc executes argv; replaced in tests.

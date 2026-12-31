@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/browser"
+	"github.com/chsotelo/echo-dot-custom/internal/browser"
 )
 
 // missing is something that is not there, and how to get it.
@@ -131,7 +131,7 @@ func tunnelWorks(ctx context.Context, domain string) error {
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
 		return &missing{fmt.Sprintf("https://%s responde %s", domain, resp.Status), []string{
-			"Revisa que el dominio sea el tuyo: https://dashboard.ngrok.com/domains", "Y que Butaca esté encendida: butaca install"}}
+			"Revisa que el dominio sea el tuyo: https://dashboard.ngrok.com/domains", "Y que el programa esté encendido: edc install"}}
 	}
 	return nil
 }

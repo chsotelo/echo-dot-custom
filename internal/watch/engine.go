@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/chsotelo/butaca/internal/devtools"
-	"github.com/chsotelo/butaca/internal/text"
+	"github.com/chsotelo/echo-dot-custom/internal/devtools"
+	"github.com/chsotelo/echo-dot-custom/internal/text"
 )
 
 // Browser is what the engine needs from the browser.
@@ -89,7 +89,7 @@ type problem string
 
 func (p problem) Error() string { return string(p) }
 
-const noBrowser = problem("No puedo controlar el navegador. Ábrelo con el comando butaca browser.")
+const noBrowser = problem("No puedo controlar el navegador. Ábrelo con el comando edc browser.")
 
 // Open loads the saved state. Call Close when done.
 func (e *Engine) Open() {

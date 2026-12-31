@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/chsotelo/butaca/internal/text"
+	"github.com/chsotelo/echo-dot-custom/internal/text"
 )
 
 // Where something is watched.

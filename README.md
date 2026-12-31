@@ -1,8 +1,11 @@
-# Butaca
+# Echo Dot Custom
 
-**Pide películas, series y videos hablando como hablas siempre.** Butaca corre en tu computadora,
-entiende lo que dices y maneja Netflix y YouTube por ti. También ejecuta tus propios comandos, y
-lo demás se lo pasa a Claude.
+**Ponle tu propio asistente a tu Echo Dot.** Tú eliges su nombre, su voz y qué puede hacer: poner
+Netflix y YouTube en tu computadora, ejecutar tus comandos y resolver lo demás con Claude. Le hablas
+en español, como hablas siempre.
+
+No modifica tu Echo: agrega una skill privada que lo conecta con un programa en tu computadora.
+Sirve con cualquier Echo en español, y también desde la terminal.
 
 > **Tú:** Alexa, abre Nina\
 > **Nina:** Hola, soy Nina. ¿Qué hacemos?\
@@ -12,8 +15,9 @@ lo demás se lo pasa a Claude.
 > **Nina:** *(te cuenta la sinopsis de Netflix)* ¿Te la pongo?\
 > **Tú:** Ya, ponla
 
-*In short: a single-binary, Spanish-speaking voice remote for Netflix and YouTube on your own
-computer, driven from an Amazon Echo, a terminal or any MCP client. The docs are in Spanish; the
+*In short: your own Spanish-speaking assistant for an Amazon Echo Dot. A single binary on your
+computer drives Netflix and YouTube, runs your commands and hands the rest to Claude; it also works
+from a terminal or any MCP client. The docs are in Spanish; the
 code and its comments are in English.*
 
 - **Tú eliges su nombre.** "Nina" es solo un ejemplo: ponle el que quieras, y también su voz y
@@ -23,7 +27,7 @@ code and its comments are in English.*
   comprueba cada conexión.
 - **Un solo archivo.** Sin instalar Node, Python ni bases de datos.
 - **Funciona sin Alexa.** También puedes escribirle las órdenes en una terminal.
-- **Tuyo.** No hay servidor de Butaca: corre en tu computadora, con tus cuentas.
+- **Tuyo.** No hay un servidor nuestro: corre en tu computadora, con tus cuentas.
 
 ## Qué puedes pedirle
 
@@ -39,7 +43,7 @@ code and its comments are in English.*
 
 ## Qué necesitas
 
-No tienes que revisarlo a mano: `butaca setup` lo detecta y te dice qué falta.
+No tienes que revisarlo a mano: `edc setup` lo detecta y te dice qué falta.
 
 | | Para qué | ¿Obligatorio? |
 |---|---|---|
@@ -58,22 +62,22 @@ Descarga el archivo de tu sistema desde [Releases](../../releases), dale permiso
 ponlo en una carpeta de tu `PATH`. Por ejemplo, en Linux:
 
 ```sh
-install -Dm755 butaca-linux-amd64 ~/.local/bin/butaca
+install -Dm755 edc-linux-amd64 ~/.local/bin/edc
 ```
 
 O compílalo tú, con [Go](https://go.dev/dl/) 1.24 o más nuevo:
 
 ```sh
-make install        # lo deja en ~/.local/bin/butaca
+make install        # lo deja en ~/.local/bin/edc
 ```
 
 En macOS, si dice que no puede verificar el archivo:
-`xattr -d com.apple.quarantine butaca`.
+`xattr -d com.apple.quarantine edc`.
 
 ## Empezar
 
 ```sh
-butaca setup
+edc setup
 ```
 
 Son seis pasos. En cada uno, Enter acepta lo que propone:
@@ -84,20 +88,20 @@ Son seis pasos. En cada uno, Enter acepta lo que propone:
 3. **Qué puede hacer.** Eliges entre las cuatro funciones de abajo.
 4. **Dónde ves las cosas.** Abre un navegador aparte, espera a que entres a Netflix y te muestra tus
    perfiles para elegir uno. Los que tienen PIN no se pueden usar.
-5. **Encenderla.** La deja corriendo, y que arranque con tu sesión.
+5. **Encenderlo.** Lo deja corriendo, y que arranque con tu sesión.
 6. **Tu Echo**, si quieres. Conecta el túnel y comprueba que responda desde internet, crea el
    archivo de tu skill con el nombre que elegiste y espera a que tu Echo la salude.
 
 Puedes salir en cualquier momento: lo respondido queda guardado. Para cambiar algo, ejecútalo otra
-vez. Y para revisar todo: `butaca doctor`.
+vez. Y para revisar todo: `edc doctor`.
 
 Pruébala desde la terminal:
 
 ```sh
-butaca say "recomiéndame una de terror"
+edc say "recomiéndame una de terror"
 ```
 
-Después de reiniciar la computadora, abre el navegador con `butaca browser`. Va separado del tuyo por
+Después de reiniciar la computadora, abre el navegador con `edc browser`. Va separado del tuyo por
 [seguridad](#seguridad).
 
 ## Elegir qué puede hacer
@@ -110,18 +114,18 @@ Después de reiniciar la computadora, abre el navegador con `butaca browser`. Va
 | `claude` | Preguntas y tareas de cualquier otro tema, con acceso a tu computadora |
 
 ```sh
-butaca skills              # qué está activado
-butaca skills claude off   # apagar una
-butaca install             # reiniciarla para que lo tome
+edc skills              # qué está activado
+edc skills claude off   # apagar una
+edc install             # reiniciarlo para que lo tome
 ```
 
 ## Conectar un Echo
 
-`butaca setup` te lleva por estos pasos. Se hace una sola vez y toma unos 20 minutos. La skill queda
+`edc setup` te lleva por estos pasos. Se hace una sola vez y toma unos 20 minutos. La skill queda
 en modo de desarrollo: funciona en los Echo de tu cuenta, sin publicarla ni pagar.
 
 **1. El túnel** permite que Amazon llegue a tu computadora sin abrir puertos. Necesitas ngrok
-conectado con tu cuenta y tu [dominio fijo gratis](https://dashboard.ngrok.com/domains). Butaca lo
+conectado con tu cuenta y tu [dominio fijo gratis](https://dashboard.ngrok.com/domains). El programa lo
 enciende y lo vuelve a levantar si se cae. Si prefieres otro túnel, ponlo en `tunnel`. Los rápidos de
 Cloudflare (`*.trycloudflare.com`) no sirven: Alexa no llega a ellos.
 
@@ -136,25 +140,25 @@ la **misma cuenta de Amazon de tu Echo**.
 5. Copia el *Skill ID* y pégalo en el instalador.
 
 **3. Tu cuenta.** Cuando te lo pida, di **"Alexa, abre"** y el nombre que elegiste. Desde ahí, solo
-esa cuenta puede darle órdenes. Para sumar otra: `butaca pair`.
+esa cuenta puede darle órdenes. Para sumar otra: `edc pair`.
 
 **Para llamarla con otra frase**, como "Alexa, pásame con Nina", crea una rutina en la app de Alexa:
 *Cuando dices* esa frase → acción *Personalizada* → `abre nina`.
 
-**Para cambiarle el nombre después**, ejecuta `butaca setup`, vuelve a pegar `alexa-skill.json` en la
+**Para cambiarle el nombre después**, ejecuta `edc setup`, vuelve a pegar `alexa-skill.json` en la
 consola y elige *Build skill*.
 
 ## Configuración
 
-`butaca setup` la crea por ti. Es un archivo, `config.json`, que solo tú puedes leer:
+`edc setup` la crea por ti. Es un archivo, `config.json`, que solo tú puedes leer:
 
 | Sistema | Dónde está |
 |---|---|
-| Linux | `~/.config/butaca/` |
-| macOS | `~/Library/Application Support/butaca/` |
-| Windows | `%AppData%\butaca\` |
+| Linux | `~/.config/echo-dot-custom/` |
+| macOS | `~/Library/Application Support/echo-dot-custom/` |
+| Windows | `%AppData%\echo-dot-custom\` |
 
-Después de cambiarlo, ejecuta `butaca install` para reiniciarla.
+Después de cambiarlo, ejecuta `edc install` para reiniciarlo.
 
 | Campo | Para qué |
 |---|---|
@@ -194,7 +198,7 @@ Después de cambiarlo, ejecuta `butaca install` para reiniciarla.
 
 ### Avisos cuando termina algo largo
 
-Alexa espera unos 8 segundos. Si Claude tarda más, Butaca responde "En eso estoy" y luego puedes
+Alexa espera unos 8 segundos. Si Claude tarda más, tu asistente responde "En eso estoy" y luego puedes
 preguntar "¿qué pasó?". Para que el Echo te avise solo:
 
 1. En la consola, *Permissions*: activa *Reminders* y copia el `client_id` y el `client_secret` de
@@ -203,14 +207,14 @@ preguntar "¿qué pasó?". Para que el Echo te avise solo:
 
 ### Desde otros programas (MCP)
 
-`butaca mcp` es un servidor MCP. Por ejemplo, en Claude Code: `claude mcp add butaca -- butaca mcp`.
+`edc mcp` es un servidor MCP. Por ejemplo, en Claude Code: `claude mcp add echo-dot-custom -- edc mcp`.
 
 ## Seguridad
 
 - **Solo entra tu cuenta.** Cada pedido debe traer la firma de Amazon, el ID de tu skill y una
   cuenta autorizada. El programa escucha únicamente dentro de tu computadora.
 - **El navegador va aparte.** Quien llegue a su puerto puede actuar con las cuentas abiertas en
-  él, y cualquier programa de tu computadora puede llegar. Por eso `butaca browser` usa un perfil
+  él, y cualquier programa de tu computadora puede llegar. Por eso `edc browser` usa un perfil
   propio: entra ahí solo a Netflix y YouTube, nunca a tu correo ni a tu banco.
 - **El modelo que te entiende no tiene herramientas.** Solo puede pedir una lista corta de acciones,
   y cada una se revisa antes de hacerse.
@@ -223,23 +227,23 @@ Para avisar de una falla: [SECURITY.md](SECURITY.md).
 
 ## Si algo falla
 
-Empieza por `butaca doctor`.
+Empieza por `edc doctor`.
 
 | Pasa esto | Prueba esto |
 |---|---|
-| "No puedo controlar el navegador" | `butaca browser` |
-| "Netflix pide iniciar sesión" o "pregunta quién está viendo" | Entra en esa ventana, o elige otro perfil con `butaca setup` |
-| Alexa dice que la skill no responde | ¿Está encendida la computadora? Mira la línea *Túnel* de `butaca doctor` |
+| "No puedo controlar el navegador" | `edc browser` |
+| "Netflix pide iniciar sesión" o "pregunta quién está viendo" | Entra en esa ventana, o elige otro perfil con `edc setup` |
+| Alexa dice que la skill no responde | ¿Está encendida la computadora? Mira la línea *Túnel* de `edc doctor` |
 | Alexa no conoce la skill | El idioma de la skill debe ser el del Echo, y *Test* debe estar en *Development* |
-| "Esta cuenta todavía no está autorizada" | `butaca pair` |
+| "Esta cuenta todavía no está autorizada" | `edc pair` |
 | Tarda o no te entiende | Revisa que `claude` funcione en tu terminal |
 
-Registro: en Linux, `journalctl --user -u butaca -f`. En macOS, `butaca.log` en
-`~/Library/Caches/butaca`. En Windows, detén la tarea y corre `butaca serve` para verlo.
+Registro: en Linux, `journalctl --user -u echo-dot-custom -f`. En macOS, `echo-dot-custom.log` en
+`~/Library/Caches/echo-dot-custom`. En Windows, detén la tarea y corre `edc serve` para verlo.
 
 ## Límites
 
-- **Netflix y YouTube no ofrecen una forma oficial de hacer esto.** Butaca usa sus páginas en tu
+- **Netflix y YouTube no ofrecen una forma oficial de hacer esto.** El programa usa sus páginas en tu
   navegador, con tu cuenta. Si las cambian, puede dejar de funcionar. Revisa si sus condiciones te
   permiten usarlo.
 - Solo encuentra lo que hay en el catálogo de tu país.
