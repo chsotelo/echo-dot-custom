@@ -1,0 +1,316 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "nina",
+      "intents": [
+        {
+          "name": "CommandIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "que {query}",
+            "quiero que {query}",
+            "necesito que {query}",
+            "por favor {query}",
+            "oye {query}",
+            "a ver {query}",
+            "ayúdame a {query}",
+            "te pido que {query}",
+            "hazme el favor de {query}"
+          ]
+        },
+        {
+          "name": "FreeIntent",
+          "slots": [
+            {
+              "name": "text",
+              "type": "CATCH_ALL"
+            }
+          ],
+          "samples": [
+            "{text}"
+          ]
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "CATCH_ALL",
+          "values": [
+            {
+              "name": {
+                "value": "pon una película en netflix"
+              }
+            },
+            {
+              "name": {
+                "value": "pausa netflix"
+              }
+            },
+            {
+              "name": {
+                "value": "dale play"
+              }
+            },
+            {
+              "name": {
+                "value": "prende la pc"
+              }
+            },
+            {
+              "name": {
+                "value": "apaga la pc"
+              }
+            },
+            {
+              "name": {
+                "value": "cómo están las máquinas"
+              }
+            },
+            {
+              "name": {
+                "value": "prende la pantalla"
+              }
+            },
+            {
+              "name": {
+                "value": "apaga la pantalla"
+              }
+            },
+            {
+              "name": {
+                "value": "conecta el bluetooth"
+              }
+            },
+            {
+              "name": {
+                "value": "qué hay de nuevo"
+              }
+            },
+            {
+              "name": {
+                "value": "qué pasó con lo que te pedí"
+              }
+            },
+            {
+              "name": {
+                "value": "busca una serie de ciencia ficción"
+              }
+            },
+            {
+              "name": {
+                "value": "pon algo de acción"
+              }
+            },
+            {
+              "name": {
+                "value": "sube el volumen"
+              }
+            },
+            {
+              "name": {
+                "value": "baja el volumen"
+              }
+            },
+            {
+              "name": {
+                "value": "revisa los logs del servidor"
+              }
+            },
+            {
+              "name": {
+                "value": "cuántos días faltan para navidad"
+              }
+            },
+            {
+              "name": {
+                "value": "qué hora es en tokio"
+              }
+            },
+            {
+              "name": {
+                "value": "dime las noticias de hoy"
+              }
+            },
+            {
+              "name": {
+                "value": "hazme un resumen de mis pendientes"
+              }
+            },
+            {
+              "name": {
+                "value": "abre el proyecto de la web"
+              }
+            },
+            {
+              "name": {
+                "value": "crea una rama nueva"
+              }
+            },
+            {
+              "name": {
+                "value": "corre los tests"
+              }
+            },
+            {
+              "name": {
+                "value": "cuál es el clima en lima"
+              }
+            },
+            {
+              "name": {
+                "value": "explícame qué es kubernetes"
+              }
+            },
+            {
+              "name": {
+                "value": "pon una película animada para ver con mi mamá"
+              }
+            },
+            {
+              "name": {
+                "value": "cambia de película"
+              }
+            },
+            {
+              "name": {
+                "value": "pon otra cosa"
+              }
+            },
+            {
+              "name": {
+                "value": "despierta la computadora"
+              }
+            },
+            {
+              "name": {
+                "value": "suspende la pc"
+              }
+            },
+            {
+              "name": {
+                "value": "estado del despliegue"
+              }
+            },
+            {
+              "name": {
+                "value": "cuánta memoria tiene la laptop"
+              }
+            },
+            {
+              "name": {
+                "value": "mándame un resumen"
+              }
+            },
+            {
+              "name": {
+                "value": "recuérdame revisar el correo"
+              }
+            },
+            {
+              "name": {
+                "value": "traduce buenos días al japonés"
+              }
+            },
+            {
+              "name": {
+                "value": "calcula el quince por ciento de doscientos"
+              }
+            },
+            {
+              "name": {
+                "value": "quién ganó el partido"
+              }
+            },
+            {
+              "name": {
+                "value": "escribe un correo para el equipo"
+              }
+            },
+            {
+              "name": {
+                "value": "genera un reporte de asistencia"
+              }
+            },
+            {
+              "name": {
+                "value": "revisa si hay errores en producción"
+              }
+            },
+            {
+              "name": {
+                "value": "pon música"
+              }
+            },
+            {
+              "name": {
+                "value": "silencio"
+              }
+            },
+            {
+              "name": {
+                "value": "apaga todo"
+              }
+            },
+            {
+              "name": {
+                "value": "prende todo"
+              }
+            },
+            {
+              "name": {
+                "value": "netflix"
+              }
+            },
+            {
+              "name": {
+                "value": "la pc"
+              }
+            },
+            {
+              "name": {
+                "value": "una película"
+              }
+            },
+            {
+              "name": {
+                "value": "algo divertido"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
