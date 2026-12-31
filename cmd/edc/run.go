@@ -356,6 +356,6 @@ func cmdUninstall(cfgPath string, _ []string) error {
 	if err := (service.Unit{}).Uninstall(); err != nil {
 		return err
 	}
-	fmt.Println("Ya no arranca sola. Tu configuración sigue en", cfgPath)
+	fmt.Println("Ya no arranca solo. Tu configuración sigue en", cfgPath)
 	return nil
 }
