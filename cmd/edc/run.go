@@ -24,6 +24,7 @@ import (
 	"github.com/chsotelo/echo-dot-custom/internal/jobs"
 	"github.com/chsotelo/echo-dot-custom/internal/mcp"
 	"github.com/chsotelo/echo-dot-custom/internal/notify"
+	"github.com/chsotelo/echo-dot-custom/internal/runner"
 	"github.com/chsotelo/echo-dot-custom/internal/server"
 	"github.com/chsotelo/echo-dot-custom/internal/service"
 	"github.com/chsotelo/echo-dot-custom/internal/skill"
@@ -60,6 +61,15 @@ func newEngine(cfg *config.Config, logf func(string, ...any)) *watch.Engine {
 		Profile: w.Profile, Country: w.Country, Sites: sites(cfg),
 		Path: filepath.Join(cfg.StateDir, "watch.json"),
 		Logf: logf,
+	}
+	if argv := w.OnPlay; len(argv) > 0 {
+		e.OnPlay = func(ctx context.Context) error {
+			out, err := runner.Run(ctx, argv, "", 15*time.Second)
+			if err != nil {
+				return fmt.Errorf("%w: %s", err, out)
+			}
+			return nil
+		}
 	}
 	e.Open()
 	return e

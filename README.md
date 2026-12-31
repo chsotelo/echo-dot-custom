@@ -171,6 +171,7 @@ Después de cambiarlo, ejecuta `edc install` para reiniciarlo.
 | `watch.accent` | Cómo habla, por ejemplo `español peruano` |
 | `watch.browser` | Ruta de tu navegador, si no lo encuentra |
 | `watch.browser_port` | Puerto para manejarlo (9222) |
+| `watch.on_play` | Programa que corre al poner algo, por ejemplo para encender la pantalla |
 | `claude.args` | Opciones para Claude, como `--model` o `--allowedTools` |
 | `claude.cwd` | Carpeta donde trabaja Claude |
 | `messaging` | Avisos hablados, [abajo](#avisos-cuando-termina-algo-largo) |

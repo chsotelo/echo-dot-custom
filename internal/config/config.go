@@ -97,6 +97,8 @@ type Watch struct {
 	Country     string `json:"country,omitempty"` // two letters, e.g. "PE"
 	Accent      string `json:"accent,omitempty"`  // e.g. "español peruano"
 	Model       string `json:"model,omitempty"`   // the small model that understands orders
+	// OnPlay runs each time something is asked to play, e.g. to turn the screen on.
+	OnPlay []string `json:"on_play,omitempty"`
 }
 
 type Config struct {

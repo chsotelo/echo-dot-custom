@@ -170,6 +170,22 @@ func TestYouTubeAndBackToTheMovie(t *testing.T) {
 	}
 }
 
+func TestAnotherFilmWithTheScreenReady(t *testing.T) {
+	b := horror()
+	e, _ := newEngine(t, b, j{"do": "watch", "q": "terror"}, j{"n": 1.0, "say": "Va."})
+	e.st.Movie = "1" // Krampus, already on
+	ready := make(chan bool, 5)
+	e.OnPlay = func(context.Context) error { ready <- true; return nil }
+	if say(t, e, "ponme una de miedo"); b.last() != "https://www.netflix.com/watch/2" {
+		t.Errorf("opened %s", b.last())
+	}
+	select {
+	case <-ready:
+	case <-time.After(5 * time.Second):
+		t.Error("the screen was not made ready")
+	}
+}
+
 func TestOnlyYouTube(t *testing.T) {
 	b := &tvBrowser{tabs: []devtools.Tab{{ID: "a", URL: "https://www.netflix.com/watch/77"}}}
 	e, _ := newEngine(t, b, j{"do": "watch", "q": "terror"}, j{"n": 2.0, "say": "Va."})

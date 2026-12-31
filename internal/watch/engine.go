@@ -40,6 +40,7 @@ type Engine struct {
 	Sites   []string // Netflix, YouTube or both; empty: both
 	Path    string   // state file
 	Logf    func(format string, a ...any)
+	OnPlay  func(ctx context.Context) error // optional: gets the screen ready
 	// Lookup and Synopsis reach the internet; replaced in tests.
 	Lookup   func(ctx context.Context, q string) ([]Item, error)
 	Synopsis func(ctx context.Context, id string) string
@@ -377,6 +378,7 @@ func (e *Engine) act(ctx context.Context, a Action) (string, error) {
 	case "pause":
 		return "Pausado.", run(p.pause, nil)
 	case "play":
+		e.ready()
 		return "Dale.", run(p.play, nil)
 	case "skip":
 		if err := run(p.skip(a.N), nil); err != nil {
@@ -461,6 +463,9 @@ func (e *Engine) browse(ctx context.Context, a Action, order string) (string, er
 	l, err := e.find(ctx, a.Q, a.Site)
 	if err != nil {
 		return "", err
+	}
+	if on := e.snapshot().Movie; !a.Exact && len(l) > 1 { // "put a film on" means another one
+		l = slices.DeleteFunc(slices.Clone(l), func(i Item) bool { return i.Site == Netflix && i.ID == on })
 	}
 	if a.Exact && a.Alt != "" {
 		if _, s := closest(l, a.Q, a.Alt); s < 0.9 {
@@ -755,8 +760,21 @@ func (e *Engine) put(ctx context.Context, r Item) error {
 			s.Movie = movieID(t.URL)
 		}
 	})
+	e.ready()
 	e.behind(func() { e.start(tab, r) })
 	return nil
+}
+
+// ready gets the screen ready without making the answer wait.
+func (e *Engine) ready() {
+	if e.OnPlay == nil {
+		return
+	}
+	e.behind(func() {
+		if err := e.OnPlay(e.life); err != nil {
+			e.Logf("watch: on_play: %v", err)
+		}
+	})
 }
 
 var reMovie = regexp.MustCompile(`/watch/(\d+)`)

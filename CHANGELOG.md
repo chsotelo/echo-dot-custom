@@ -1,5 +1,11 @@
 # Cambios
 
+## Sin publicar
+
+- `watch.on_play`: corre un programa al poner algo, por ejemplo para encender la pantalla.
+- "Ponme una película" ya no vuelve a poner la que estás viendo.
+- Los avisos internos de un programa ya no se leen en voz alta.
+
 ## 0.2.0 (2026-12-31)
 
 - El proyecto ahora se llama Echo Dot Custom y su comando es `edc`. Antes era Butaca (`butaca`).
